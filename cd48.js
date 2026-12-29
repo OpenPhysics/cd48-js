@@ -302,7 +302,7 @@ class CD48 {
    * Serialize write/read. The rate-limit sleep stays inside the lock, which
    * is released only after the framed read finishes.
    * @template T
-   * @param {() => Promise<T>} fn
+   * @param {function(): Promise<T>} fn
    * @returns {Promise<T>}
    * @private
    */
@@ -332,7 +332,7 @@ class CD48 {
   }
 
   /**
-   * @returns {Promise<{value: string, done: boolean, timeout?: boolean}>}
+   * @returns {Promise<{value: string, done: boolean, timeout: (boolean|undefined)}>}
    * @private
    */
   _armPendingRead() {
@@ -353,7 +353,7 @@ class CD48 {
 
   /**
    * @param {number} waitMs
-   * @returns {Promise<{value: string, done: boolean, timeout?: boolean}>}
+   * @returns {Promise<{value: string, done: boolean, timeout: (boolean|undefined)}>}
    * @private
    */
   async _readFor(waitMs) {

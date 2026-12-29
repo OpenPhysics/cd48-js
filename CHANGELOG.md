@@ -1,9 +1,14 @@
 # Changelog
 
+> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/tscd48-tmp). See the [README](README.md) for details.
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+No version has been tagged or released on GitHub. The `1.0.0` version in
+`package.json` has not been published as a release.
 
 ## [Unreleased]
 
@@ -36,7 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Various code quality improvements based on linting rules
 
-## [0.1.0] - 2024-XX-XX
+## [0.1.0] (initial development version)
 
 ### Added
 
@@ -60,6 +65,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Pages deployment
 - MIT License
 - README.md with comprehensive documentation
-
-[Unreleased]: https://github.com/OpenPhysics/jscd48-tmp/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/OpenPhysics/jscd48-tmp/releases/tag/v0.1.0

@@ -1,14 +1,22 @@
 # jscd48 - JavaScript Interface for CD48 Coincidence Counter
 
 > **⚠️ Archived.** This repository is no longer maintained. It has been superseded by
-> [**tscd48**](https://github.com/OpenPhysics/tscd48-tmp), a TypeScript rewrite that is a strict
-> superset of this library's features (same `CD48` API, plus branded types, a richer
-> reconnect state machine, and more). Please migrate to
-> [tscd48](https://github.com/OpenPhysics/tscd48-tmp) for new and existing projects.
+> [**tscd48**](https://github.com/OpenPhysics/tscd48-tmp), a TypeScript rewrite that keeps
+> the same core `CD48` API and adds branded types, connection state tracking, and more.
+> Please migrate to [tscd48](https://github.com/OpenPhysics/tscd48-tmp) for new and
+> existing projects.
+>
+> A few analysis helpers from `analysis.js` have no direct equivalent in tscd48:
+> `Statistics.zScore`, `TimeSeries.rateOfChange`, `TimeSeries.resample`,
+> `TimeSeries.deadTimeCorrection`, `Coincidence.trueRate`, `Coincidence.signalToNoise`,
+> and `Coincidence.optimalWindow` (tscd48's `measureCoincidenceRate()` still computes a
+> true coincidence rate).
+>
+> This repository is marked archived in the OpenPhysics catalog, but the GitHub
+> repository itself remains writable and its workflows are still enabled.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![CI](https://github.com/OpenPhysics/jscd48-tmp/workflows/CI/badge.svg)](https://github.com/OpenPhysics/jscd48-tmp/actions)
-[![codecov](https://codecov.io/gh/OpenPhysics/jscd48/branch/main/graph/badge.svg)](https://codecov.io/gh/OpenPhysics/jscd48)
 [![npm version](https://img.shields.io/npm/v/jscd48.svg)](https://www.npmjs.com/package/jscd48)
 [![Chrome](https://img.shields.io/badge/Chrome-89+-green.svg)](https://www.google.com/chrome/)
 [![Edge](https://img.shields.io/badge/Edge-89+-blue.svg)](https://www.microsoft.com/edge)
@@ -59,8 +67,13 @@ await cd48.connect();
 
 **CommonJS:**
 
+Load the ES module with a dynamic `import()`. `require('jscd48')` does not return the `CD48` constructor in Node.js.
+
 ```javascript
-const CD48 = require('jscd48');
+(async () => {
+  const { default: CD48 } = await import('jscd48');
+  const cd48 = new CD48();
+})();
 ```
 
 ### Option 2: CDN - UMD Bundle
@@ -124,7 +137,7 @@ Download `cd48.js` from the repository and include it in your HTML.
 
 ### Example Applications (11 Total)
 
-Browse all examples at **[/examples/](/examples/)**
+Browse all examples at **[openphysics.github.io/jscd48-tmp/examples/](https://openphysics.github.io/jscd48-tmp/examples/)**
 
 #### Basic Examples
 
@@ -346,11 +359,13 @@ The package provides multiple bundle formats:
 
 ```
 dist/
-├── cd48.esm.js          # ES Module (14.75 kB, 3.60 kB gzipped)
-├── cd48.esm.min.js      # ES Module minified (5.32 kB, 2.02 kB gzipped)
-├── cd48.umd.js          # UMD bundle (13.70 kB, 3.48 kB gzipped)
-└── cd48.umd.min.js      # UMD minified (5.27 kB, 1.98 kB gzipped)
+├── cd48.esm.js          # ES Module
+├── cd48.esm.min.js      # ES Module minified
+├── cd48.umd.js          # UMD bundle
+└── cd48.umd.min.js      # UMD minified
 ```
+
+Run `npm run build` to see current bundle sizes.
 
 **Package exports:**
 
@@ -395,9 +410,8 @@ npm run test:all            # Run everything
 - Unit tests for core functionality
 - Integration tests with MockCD48
 - E2E tests for all 11 example pages
-- Visual regression testing (15+ screenshots)
 - Error scenario testing
-- Cross-browser (Chromium, WebKit, Firefox)
+- Cross-browser (Chromium, WebKit, Firefox locally; Chromium only in CI)
 
 See [tests/README.md](tests/README.md) for detailed testing documentation.
 
@@ -407,7 +421,7 @@ See [tests/README.md](tests/README.md) for detailed testing documentation.
 
 ```bash
 git clone https://github.com/OpenPhysics/jscd48-tmp.git
-cd jscd48
+cd jscd48-tmp
 npm install
 ```
 
@@ -434,7 +448,7 @@ npm run docs         # Generate JSDoc documentation
 
 - **Pre-commit** - Lints and formats staged files
 - **Commit-msg** - Validates conventional commits format
-- **Pre-push** - Runs all tests
+- **Pre-push** - Runs unit and integration tests (Vitest)
 
 **Manual Commands:**
 
@@ -448,7 +462,7 @@ npm run commit       # Interactive commit (guided)
 ### Project Structure
 
 ```
-jscd48/
+jscd48-tmp/
 ├── cd48.js                  # Main library
 ├── cd48.d.ts                # TypeScript definitions
 ├── analysis.js              # Statistical analysis tools
@@ -479,7 +493,9 @@ jscd48/
 ├── .github/workflows/       # CI/CD pipelines
 │   ├── ci.yml                  # Continuous integration
 │   ├── deploy.yml              # GitHub Pages deployment
-│   └── release.yml             # Automated releases
+│   ├── release.yml             # Automated releases
+│   ├── prerelease.yml          # Pre-releases (alpha, beta, rc)
+│   └── changelog.yml           # Changelog previews
 │
 └── docs/                    # Generated documentation
 ```
@@ -492,7 +508,7 @@ jscd48/
 - **[CHANGELOG.md](CHANGELOG.md)** - Version history
 - **[ACCESSIBILITY.md](ACCESSIBILITY.md)** - Accessibility features
 - **[tests/README.md](tests/README.md)** - Testing documentation
-- **[API Docs](docs/api/)** - Auto-generated JSDoc (run `npm run docs`)
+- **[API Docs](https://openphysics.github.io/jscd48-tmp/docs/api/)** - Auto-generated JSDoc (run `npm run docs` to generate locally)
 
 ## 🌐 Browser Compatibility
 
@@ -511,6 +527,7 @@ The Web Serial API requires Chrome, Edge, or Opera. Firefox and Safari do not su
 - **Browser**: Chrome 89+, Edge 89+, or Opera 76+
 - **CD48 Device**: Connected via USB
 - **HTTPS or localhost**: Required for Web Serial API
+- **Node.js 26+ and npm 10+**: Required for local development
 
 ## 💡 Troubleshooting
 

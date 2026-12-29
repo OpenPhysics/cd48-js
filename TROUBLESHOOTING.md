@@ -1,5 +1,7 @@
 # Troubleshooting Guide
 
+> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/tscd48-tmp). See the [README](README.md) for details.
+
 This guide helps you diagnose and resolve common issues when using the jscd48 library with the CD48 Coincidence Counter.
 
 ## Table of Contents
@@ -49,18 +51,32 @@ await cd48.connect();
 **Prevention code:**
 
 ```javascript
-// Implement connection monitoring
-setInterval(async () => {
-  if (!cd48.isConnected()) {
-    console.warn('Device disconnected - attempting reconnect');
-    try {
-      await cd48.connect();
-    } catch (error) {
-      console.error('Reconnection failed:', error);
-    }
+// Let the library retry the connection automatically
+const cd48 = new CD48({
+  autoReconnect: true,
+  reconnectAttempts: 3,
+  reconnectDelay: 1000,
+});
+
+cd48.onDisconnect(() => {
+  console.warn('Device disconnected');
+});
+
+cd48.onReconnect(() => {
+  console.log('Device reconnected');
+});
+
+// Or reconnect on demand without reopening the port picker
+async function reconnectNow() {
+  try {
+    await cd48.reconnect();
+  } catch (error) {
+    console.error('Reconnection failed:', error);
   }
-}, 5000); // Check every 5 seconds
+}
 ```
+
+Reconnection only works while the previously granted port is available. If the device stays unplugged, use a click handler that calls `connect()` once it is back. Avoid calling `connect()` from a timer, because opening the port picker requires a user gesture.
 
 ### Issue: Timeout errors when sending commands
 
@@ -107,7 +123,7 @@ setInterval(async () => {
 1. Use a supported browser:
    - Chrome 89+
    - Edge 89+
-   - Opera 75+
+   - Opera 76+
    - (Not supported: Firefox, Safari)
 2. Verify you're using HTTPS or localhost (required for Web Serial API)
 3. Check browser compatibility:
@@ -408,9 +424,9 @@ window.addEventListener('load', async () => {
 ## Additional Resources
 
 - [Web Serial API Documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API)
-- [CD48 Hardware Manual](https://github.com/OpenPhysics/jscd48-tmp)
+- [CD48 Hardware Manual](https://www.reddogphysics.com/products/cd48/CD48_manual.pdf)
 - [Error Handling Guide](./ERROR_HANDLING.md)
-- [API Documentation](./docs/api)
+- [API Documentation](https://openphysics.github.io/jscd48-tmp/docs/api/)
 
 ## Getting Help
 
@@ -421,6 +437,7 @@ If you're still experiencing issues:
 3. Enable debug logging to gather more information:
    ```javascript
    // Add detailed logging
+   const originalSendCommand = cd48.sendCommand;
    cd48.sendCommand = async function (command) {
      console.log('Sending:', command);
      const response = await originalSendCommand.call(this, command);

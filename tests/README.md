@@ -1,5 +1,7 @@
 # Testing Infrastructure
 
+> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/tscd48-tmp). See the [README](../README.md) for details.
+
 Comprehensive test suite for the CD48 library including unit tests, integration tests, accessibility, and E2E tests.
 
 ## Test Structure
@@ -64,13 +66,13 @@ npm run test:e2e:report       # View HTML report
 
 ### Unit Tests
 
-Located in project root and individual module directories:
+Located in `tests/unit/`:
 
 - Core CD48 functionality
 - Validation utilities
 - Error classes
-- Analysis tools
-- Calibration utilities
+
+The analysis and calibration modules have no dedicated unit tests.
 
 ### Integration Tests
 
@@ -161,16 +163,16 @@ const data = await cd48.getCounts();
 
 Tests run automatically on:
 
-- Pull requests
-- Main branch commits
-- Manual workflow dispatch
+- Pull requests targeting `main`
+- Pushes to `main`
 
 ### CI Configuration
 
-- Runs all test suites
-- Retries flaky tests (2 retries)
-- Uploads test artifacts
-- Generates coverage reports
+- Runs unit and integration tests with a coverage report
+- Runs E2E tests on pull requests only, using Chromium (local runs also use WebKit and Firefox)
+- Retries failed E2E tests up to 2 times
+- Uploads E2E test artifacts on failure
+- Does not run benchmarks
 
 ## Writing New Tests
 

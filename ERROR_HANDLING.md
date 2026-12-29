@@ -1,5 +1,7 @@
 # Error Handling Guide
 
+> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/tscd48-tmp). See the [README](README.md) for details.
+
 This document describes the error handling patterns and custom error types in the jscd48 library.
 
 ## Error Classes
@@ -191,6 +193,28 @@ try {
 }
 ```
 
+#### `OverflowError`
+
+Thrown by `measureRate()` and `measureCoincidenceRate()` when the overflow bit of a measured channel is set. The raw count would understate the rate.
+
+```javascript
+import { OverflowError } from './errors.js';
+
+try {
+  const result = await cd48.measureRate(0, 10);
+} catch (error) {
+  if (error instanceof OverflowError) {
+    console.error('Overflow on channel(s):', error.channels.join(', '));
+    console.error('Overflow flag:', error.overflow);
+  }
+}
+```
+
+Properties:
+
+- `channels` - Array of measured channels whose overflow bit is set
+- `overflow` - The raw 8-bit overflow flag reported by the device
+
 #### `CommunicationError`
 
 Thrown when communication with the device fails.
@@ -229,6 +253,19 @@ validateChannel(7); // OK
 validateChannel(-1); // Throws InvalidChannelError
 validateChannel(8); // Throws InvalidChannelError
 validateChannel('0'); // Throws ValidationError (not a number)
+```
+
+### Binary Input Validation
+
+`setChannel()` uses this to check that each input enable (`A`, `B`, `C`, `D`) is the number `0` or `1`.
+
+```javascript
+import { validateBinaryInput } from './validation.js';
+
+validateBinaryInput('A', 0); // OK
+validateBinaryInput('B', 1); // OK
+validateBinaryInput('C', 2); // Throws ValidationError (must be 0 or 1)
+validateBinaryInput('D', true); // Throws ValidationError (must be a number)
 ```
 
 ### Voltage Validation
@@ -407,6 +444,7 @@ Here are the error messages you can expect from each error type:
 | ValidationError               | "Invalid parameter 'duration': -1. Constraints: must be greater than 0"            |
 | InvalidChannelError           | "Invalid parameter 'channel': 10. Constraints: 0-7"                                |
 | InvalidVoltageError           | "Invalid parameter 'voltage': 5.0. Constraints: 0.0-4.08V"                         |
+| OverflowError                 | "Counter overflow on channel(s) 0; rate would be understated (overflow=1)"         |
 | CommunicationError            | "Communication error: Failed to read response"                                     |
 
 ## Migrating from Generic Errors

@@ -1,5 +1,7 @@
 # Accessibility Features
 
+> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/tscd48-tmp). See the [README](README.md) for details.
+
 This document describes the accessibility features of the jscd48 web interface and provides guidance for users who rely on assistive technologies.
 
 ## WCAG Compliance
@@ -177,7 +179,6 @@ All supported browsers provide:
 
 ### System Preferences Honored:
 
-- `prefers-reduced-motion` - Respects user's motion preferences (animations)
 - `prefers-color-scheme` - Dark theme is default (light theme TBD)
 - Font size preferences - All text scales with browser zoom
 - High contrast mode - Application respects OS high contrast settings

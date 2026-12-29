@@ -1,5 +1,7 @@
 # Migration Guide
 
+> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/tscd48-tmp). See the [README](README.md) for details.
+
 This guide helps you migrate between major versions of jscd48.
 
 ## Migrating to v1.0.0
@@ -22,10 +24,13 @@ const CD48 = require('jscd48');
 import CD48 from 'jscd48';
 ```
 
-For CommonJS compatibility, use the UMD bundle:
+In CommonJS code, load the ES module with a dynamic `import()`. `require('jscd48')` does not return the `CD48` constructor in Node.js.
 
 ```javascript
-const CD48 = require('jscd48/dist/cd48.umd.js');
+(async () => {
+  const { default: CD48 } = await import('jscd48');
+  const cd48 = new CD48();
+})();
 ```
 
 #### 2. New Package Exports
@@ -104,23 +109,25 @@ const result = await cd48.measureCoincidenceRate({ duration: 10 });
 
 #### 1. Auto-Reconnection
 
-Enable automatic reconnection when the device disconnects:
+Enable automatic reconnection when the port disconnects or a command fails with a timeout or communication error:
 
 ```javascript
 const cd48 = new CD48({
   autoReconnect: true,
-  reconnectAttempts: 3,
-  reconnectDelay: 1000,
+  reconnectAttempts: 3, // Maximum attempts (default: 3)
+  reconnectDelay: 1000, // Base delay in ms, multiplied by the attempt number
 });
 
 cd48.onDisconnect(() => {
-  console.log('Device disconnected, attempting to reconnect...');
+  console.log('Device disconnected');
 });
 
 cd48.onReconnect(() => {
   console.log('Successfully reconnected!');
 });
 ```
+
+The `onDisconnect` callback also runs when you call `disconnect()`. Calling `disconnect()` does not trigger auto-reconnection.
 
 #### 2. Rate Limiting
 
@@ -140,6 +147,8 @@ Reconnect to a previously connected device without user interaction:
 // After initial connection and disconnect
 await cd48.reconnect();
 ```
+
+`reconnect()` reuses a port the user has already granted. It throws a `ConnectionError` if no such port is available.
 
 ### Deprecated Features
 

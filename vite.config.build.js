@@ -4,7 +4,7 @@ import { resolve } from 'path';
 export default defineConfig({
   build: {
     lib: {
-      entry: resolve(__dirname, 'cd48.js'),
+      entry: resolve(import.meta.dirname, 'cd48.js'),
       name: 'CD48',
       formats: ['es', 'umd'],
       fileName: (format) => {

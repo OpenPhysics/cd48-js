@@ -1,8 +1,29 @@
 # Migration Guide
 
-> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/cd48-ts). See the [README](README.md) for details.
+> **Archived:** jscd48 is superseded by [`@openphysics/cd48`](https://www.npmjs.com/package/@openphysics/cd48) (source: [cd48-ts](https://github.com/OpenPhysics/cd48-ts)). See the [README](README.md) for details.
 
-This guide helps you migrate between major versions of jscd48.
+## Moving to `@openphysics/cd48`
+
+`jscd48` was never published to npm. Install its replacement instead:
+
+```bash
+npm install @openphysics/cd48
+```
+
+Everything is exported from the package root, so there are no subpath imports:
+
+```javascript
+// Before
+import CD48 from 'jscd48';
+import { Statistics } from 'jscd48/analysis';
+
+// After
+import CD48, { Statistics } from '@openphysics/cd48';
+```
+
+The [README](README.md) lists the few analysis helpers that have no equivalent.
+
+The rest of this guide is kept for reference. It covers changes between versions of jscd48 itself.
 
 ## Migrating to v1.0.0
 

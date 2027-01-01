@@ -1,6 +1,6 @@
 # Error Handling Guide
 
-> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/cd48-ts). See the [README](README.md) for details.
+> **Archived:** jscd48 is superseded by [`@openphysics/cd48`](https://www.npmjs.com/package/@openphysics/cd48) (source: [cd48-ts](https://github.com/OpenPhysics/cd48-ts)). See the [README](README.md) for details.
 
 This document describes the error handling patterns and custom error types in the jscd48 library.
 

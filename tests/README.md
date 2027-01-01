@@ -1,6 +1,6 @@
 # Testing Infrastructure
 
-> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/cd48-ts). See the [README](../README.md) for details.
+> **Archived:** jscd48 is superseded by [`@openphysics/cd48`](https://www.npmjs.com/package/@openphysics/cd48) (source: [cd48-ts](https://github.com/OpenPhysics/cd48-ts)). See the [README](../README.md) for details.
 
 Comprehensive test suite for the CD48 library including unit tests, integration tests, accessibility, and E2E tests.
 

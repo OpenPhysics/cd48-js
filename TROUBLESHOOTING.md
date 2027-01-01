@@ -1,6 +1,6 @@
 # Troubleshooting Guide
 
-> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/cd48-ts). See the [README](README.md) for details.
+> **Archived:** jscd48 is superseded by [`@openphysics/cd48`](https://www.npmjs.com/package/@openphysics/cd48) (source: [cd48-ts](https://github.com/OpenPhysics/cd48-ts)). See the [README](README.md) for details.
 
 This guide helps you diagnose and resolve common issues when using the jscd48 library with the CD48 Coincidence Counter.
 
@@ -416,7 +416,7 @@ window.addEventListener('load', async () => {
 5. Use production builds (minified bundles) in deployment:
    ```html
    <!-- Use minified UMD bundle for better performance -->
-   <script src="https://cdn.jsdelivr.net/npm/jscd48@latest/dist/cd48.umd.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/@openphysics/cd48@2/dist/cd48.umd.min.js"></script>
    ```
 
 ---

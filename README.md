@@ -1,15 +1,15 @@
 # jscd48 - JavaScript Interface for CD48 Coincidence Counter
 
-> **⚠️ Archived.** This repository is no longer maintained. It has been superseded by
-> [**tscd48**](https://github.com/OpenPhysics/cd48-ts), a TypeScript rewrite that keeps
-> the same core `CD48` API and adds branded types, connection state tracking, and more.
-> Please migrate to [tscd48](https://github.com/OpenPhysics/cd48-ts) for new and
-> existing projects.
+> **⚠️ Archived.** This repository is no longer maintained, and `jscd48` was never published
+> to npm. Use [`@openphysics/cd48`](https://www.npmjs.com/package/@openphysics/cd48) instead. It is a
+> TypeScript rewrite ([cd48-ts](https://github.com/OpenPhysics/cd48-ts)) that works from plain
+> JavaScript, keeps the same core `CD48` API, and adds branded types, connection state
+> tracking, and more.
 >
-> A few analysis helpers from `analysis.js` have no direct equivalent in tscd48:
+> A few analysis helpers from `analysis.js` have no direct equivalent in `@openphysics/cd48`:
 > `Statistics.zScore`, `TimeSeries.rateOfChange`, `TimeSeries.resample`,
 > `TimeSeries.deadTimeCorrection`, `Coincidence.trueRate`, `Coincidence.signalToNoise`,
-> and `Coincidence.optimalWindow` (tscd48's `measureCoincidenceRate()` still computes a
+> and `Coincidence.optimalWindow` (its `measureCoincidenceRate()` still computes a
 > true coincidence rate).
 >
 > This repository is marked archived in the OpenPhysics catalog, but the GitHub
@@ -17,7 +17,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![CI](https://github.com/OpenPhysics/cd48-js/workflows/CI/badge.svg)](https://github.com/OpenPhysics/cd48-js/actions)
-[![npm version](https://img.shields.io/npm/v/jscd48.svg)](https://www.npmjs.com/package/jscd48)
+[![npm version](https://img.shields.io/npm/v/@openphysics/cd48.svg)](https://www.npmjs.com/package/@openphysics/cd48)
 [![Chrome](https://img.shields.io/badge/Chrome-89+-green.svg)](https://www.google.com/chrome/)
 [![Edge](https://img.shields.io/badge/Edge-89+-blue.svg)](https://www.microsoft.com/edge)
 [![Live Demo](https://img.shields.io/badge/demo-live-brightgreen.svg)](https://openphysics.github.io/cd48-js/)
@@ -48,41 +48,21 @@ Open the link above in Chrome or Edge, connect your CD48 via USB, and click "Con
 
 ### Option 1: NPM Package
 
-Install from npm for use in your projects:
-
 ```bash
-npm install jscd48
+npm install @openphysics/cd48
 ```
 
-**ES Modules:**
-
 ```javascript
-import CD48 from 'jscd48';
-import { Statistics, Histogram, TimeSeries } from 'jscd48/analysis';
-import { CalibrationWizard } from 'jscd48/calibration';
+import CD48, { Statistics, CalibrationWizard } from '@openphysics/cd48';
 
 const cd48 = new CD48();
 await cd48.connect();
 ```
 
-**CommonJS:**
-
-Load the ES module with a dynamic `import()`. `require('jscd48')` does not return the `CD48` constructor in Node.js.
-
-```javascript
-(async () => {
-  const { default: CD48 } = await import('jscd48');
-  const cd48 = new CD48();
-})();
-```
-
 ### Option 2: CDN - UMD Bundle
 
-Use via unpkg CDN for quick prototyping:
-
 ```html
-<!-- Minified UMD bundle -->
-<script src="https://unpkg.com/jscd48@latest/dist/cd48.umd.min.js"></script>
+<script src="https://unpkg.com/@openphysics/cd48@2/dist/cd48.umd.min.js"></script>
 <script>
   const cd48 = new CD48();
 </script>
@@ -92,14 +72,14 @@ Use via unpkg CDN for quick prototyping:
 
 ```html
 <script type="module">
-  import CD48 from 'https://unpkg.com/jscd48@latest/dist/cd48.esm.min.js';
+  import CD48 from 'https://unpkg.com/@openphysics/cd48@2/dist/cd48.esm.min.js';
   const cd48 = new CD48();
 </script>
 ```
 
-### Option 4: Direct Download
+### Option 4: This archived version
 
-Download `cd48.js` from the repository and include it in your HTML.
+Download `cd48.js` from this repository and load it as an ES module.
 
 ## ✨ Features
 
@@ -195,7 +175,7 @@ await cd48.disconnect();
 ### Statistical Analysis Example
 
 ```javascript
-import { Statistics, Histogram } from 'jscd48/analysis';
+import { Statistics, Histogram } from '@openphysics/cd48';
 
 // Collect data
 const samples = [];
@@ -217,7 +197,7 @@ console.log('Histogram:', hist);
 ### Calibration Example
 
 ```javascript
-import { CalibrationWizard } from 'jscd48/calibration';
+import { CalibrationWizard } from '@openphysics/cd48';
 
 const wizard = new CalibrationWizard(cd48);
 
@@ -287,7 +267,7 @@ const result = await cd48.measureCoincidenceRate({
 #### Statistics
 
 ```javascript
-import { Statistics } from 'jscd48/analysis';
+import { Statistics } from '@openphysics/cd48';
 
 Statistics.mean(data);
 Statistics.median(data);
@@ -301,7 +281,7 @@ Statistics.summary(data); // All stats at once
 #### Histogram
 
 ```javascript
-import { Histogram } from 'jscd48/analysis';
+import { Histogram } from '@openphysics/cd48';
 
 Histogram.create(data, { bins: 10 });
 Histogram.autobin(data); // Sturges' rule
@@ -312,14 +292,14 @@ Histogram.cumulative(data); // Cumulative histogram
 #### Time-Series
 
 ```javascript
-import { TimeSeries } from 'jscd48/analysis';
+import { TimeSeries } from '@openphysics/cd48';
 
 TimeSeries.movingAverage(data, window);
 TimeSeries.exponentialMovingAverage(data, alpha);
 TimeSeries.detectOutliers(data, threshold);
-TimeSeries.rateOfChange(data, times);
+TimeSeries.rateOfChange(data, times); // jscd48 only
 TimeSeries.autocorrelation(data, lag);
-TimeSeries.deadTimeCorrection(rate, deadTime);
+TimeSeries.deadTimeCorrection(rate, deadTime); // jscd48 only
 ```
 
 ### Calibration API
@@ -330,7 +310,7 @@ import {
   CalibrationStorage,
   VoltageCalibration,
   CalibrationWizard,
-} from 'jscd48/calibration';
+} from '@openphysics/cd48';
 
 // Create profile
 const profile = new CalibrationProfile({ name: 'My Profile' });

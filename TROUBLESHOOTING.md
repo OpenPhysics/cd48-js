@@ -1,6 +1,6 @@
 # Troubleshooting Guide
 
-> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/tscd48-tmp). See the [README](README.md) for details.
+> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/cd48-ts). See the [README](README.md) for details.
 
 This guide helps you diagnose and resolve common issues when using the jscd48 library with the CD48 Coincidence Counter.
 
@@ -426,13 +426,13 @@ window.addEventListener('load', async () => {
 - [Web Serial API Documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API)
 - [CD48 Hardware Manual](https://www.reddogphysics.com/products/cd48/CD48_manual.pdf)
 - [Error Handling Guide](./ERROR_HANDLING.md)
-- [API Documentation](https://openphysics.github.io/jscd48-tmp/docs/api/)
+- [API Documentation](https://openphysics.github.io/cd48-js/docs/api/)
 
 ## Getting Help
 
 If you're still experiencing issues:
 
-1. Check the [Issues](https://github.com/OpenPhysics/jscd48-tmp/issues) page
+1. Check the [Issues](https://github.com/OpenPhysics/cd48-js/issues) page
 2. Review the [examples](./examples) directory
 3. Enable debug logging to gather more information:
    ```javascript

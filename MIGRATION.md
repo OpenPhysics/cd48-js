@@ -1,6 +1,6 @@
 # Migration Guide
 
-> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/tscd48-tmp). See the [README](README.md) for details.
+> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/cd48-ts). See the [README](README.md) for details.
 
 This guide helps you migrate between major versions of jscd48.
 
@@ -196,8 +196,8 @@ import type { CalibrationProfile } from 'jscd48/calibration';
 If you encounter issues during migration:
 
 1. Check the [Troubleshooting Guide](./TROUBLESHOOTING.md)
-2. Review the [API Documentation](https://github.com/OpenPhysics/jscd48-tmp#api-reference)
-3. Open an issue at https://github.com/OpenPhysics/jscd48-tmp/issues
+2. Review the [API Documentation](https://github.com/OpenPhysics/cd48-js#api-reference)
+3. Open an issue at https://github.com/OpenPhysics/cd48-js/issues
 
 ## Version History
 

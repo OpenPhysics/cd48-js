@@ -1,9 +1,9 @@
 # jscd48 - JavaScript Interface for CD48 Coincidence Counter
 
 > **⚠️ Archived.** This repository is no longer maintained. It has been superseded by
-> [**tscd48**](https://github.com/OpenPhysics/tscd48-tmp), a TypeScript rewrite that keeps
+> [**tscd48**](https://github.com/OpenPhysics/cd48-ts), a TypeScript rewrite that keeps
 > the same core `CD48` API and adds branded types, connection state tracking, and more.
-> Please migrate to [tscd48](https://github.com/OpenPhysics/tscd48-tmp) for new and
+> Please migrate to [tscd48](https://github.com/OpenPhysics/cd48-ts) for new and
 > existing projects.
 >
 > A few analysis helpers from `analysis.js` have no direct equivalent in tscd48:
@@ -16,11 +16,11 @@
 > repository itself remains writable and its workflows are still enabled.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![CI](https://github.com/OpenPhysics/jscd48-tmp/workflows/CI/badge.svg)](https://github.com/OpenPhysics/jscd48-tmp/actions)
+[![CI](https://github.com/OpenPhysics/cd48-js/workflows/CI/badge.svg)](https://github.com/OpenPhysics/cd48-js/actions)
 [![npm version](https://img.shields.io/npm/v/jscd48.svg)](https://www.npmjs.com/package/jscd48)
 [![Chrome](https://img.shields.io/badge/Chrome-89+-green.svg)](https://www.google.com/chrome/)
 [![Edge](https://img.shields.io/badge/Edge-89+-blue.svg)](https://www.microsoft.com/edge)
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen.svg)](https://openphysics.github.io/jscd48-tmp/)
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen.svg)](https://openphysics.github.io/cd48-js/)
 
 A comprehensive browser-based JavaScript library and web interface for controlling the [Red Dog Physics CD48 Coincidence Counter](https://www.reddogphysics.com/cd48.html) using the Web Serial API.
 
@@ -40,7 +40,7 @@ A comprehensive browser-based JavaScript library and web interface for controlli
 
 ## 🚀 Live Demo
 
-**[https://openphysics.github.io/jscd48-tmp/](https://openphysics.github.io/jscd48-tmp/)**
+**[https://openphysics.github.io/cd48-js/](https://openphysics.github.io/cd48-js/)**
 
 Open the link above in Chrome or Edge, connect your CD48 via USB, and click "Connect".
 
@@ -137,7 +137,7 @@ Download `cd48.js` from the repository and include it in your HTML.
 
 ### Example Applications (11 Total)
 
-Browse all examples at **[openphysics.github.io/jscd48-tmp/examples/](https://openphysics.github.io/jscd48-tmp/examples/)**
+Browse all examples at **[openphysics.github.io/cd48-js/examples/](https://openphysics.github.io/cd48-js/examples/)**
 
 #### Basic Examples
 
@@ -420,8 +420,8 @@ See [tests/README.md](tests/README.md) for detailed testing documentation.
 ### Setup
 
 ```bash
-git clone https://github.com/OpenPhysics/jscd48-tmp.git
-cd jscd48-tmp
+git clone https://github.com/OpenPhysics/cd48-js.git
+cd cd48-js
 npm install
 ```
 
@@ -462,7 +462,7 @@ npm run commit       # Interactive commit (guided)
 ### Project Structure
 
 ```
-jscd48-tmp/
+cd48-js/
 ├── cd48.js                  # Main library
 ├── cd48.d.ts                # TypeScript definitions
 ├── analysis.js              # Statistical analysis tools
@@ -508,7 +508,7 @@ jscd48-tmp/
 - **[CHANGELOG.md](CHANGELOG.md)** - Version history
 - **[ACCESSIBILITY.md](ACCESSIBILITY.md)** - Accessibility features
 - **[tests/README.md](tests/README.md)** - Testing documentation
-- **[API Docs](https://openphysics.github.io/jscd48-tmp/docs/api/)** - Auto-generated JSDoc (run `npm run docs` to generate locally)
+- **[API Docs](https://openphysics.github.io/cd48-js/docs/api/)** - Auto-generated JSDoc (run `npm run docs` to generate locally)
 
 ## 🌐 Browser Compatibility
 
@@ -579,7 +579,7 @@ This library interfaces with the CD48 Coincidence Counter designed and manufactu
 
 ## 🔗 Related Projects
 
-- [pycd48](https://github.com/OpenPhysics/pycd48) - Python interface for CD48
+- [pycd48](https://github.com/OpenPhysics/cd48-py) - Python interface for CD48
 - [Red Dog Physics CD48](https://www.reddogphysics.com/cd48.html) - Official hardware
 
 ---

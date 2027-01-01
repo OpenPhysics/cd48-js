@@ -1,6 +1,6 @@
 # Changelog
 
-> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/tscd48-tmp). See the [README](README.md) for details.
+> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/cd48-ts). See the [README](README.md) for details.
 
 All notable changes to this project will be documented in this file.
 

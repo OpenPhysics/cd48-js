@@ -1,6 +1,6 @@
 # Accessibility Features
 
-> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/tscd48-tmp). See the [README](README.md) for details.
+> **Archived:** jscd48 is superseded by [tscd48](https://github.com/OpenPhysics/cd48-ts). See the [README](README.md) for details.
 
 This document describes the accessibility features of the jscd48 web interface and provides guidance for users who rely on assistive technologies.
 
@@ -223,7 +223,7 @@ Planned accessibility improvements:
 
 If you encounter accessibility barriers while using jscd48:
 
-1. **Open an issue** on GitHub: https://github.com/OpenPhysics/jscd48-tmp/issues
+1. **Open an issue** on GitHub: https://github.com/OpenPhysics/cd48-js/issues
 2. **Use the template** "Accessibility Issue"
 3. **Provide details:**
    - Browser and version
@@ -254,4 +254,4 @@ Recommended tools for testing accessibility:
 
 Last updated: 2026-01-16
 Maintainer: OpenPhysics Contributors
-Contact: https://github.com/OpenPhysics/jscd48-tmp/issues
+Contact: https://github.com/OpenPhysics/cd48-js/issues
